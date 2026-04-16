@@ -30,13 +30,13 @@ void main() async {
 //   // WeChat SDK - App ID only (Secret is used on backend, not in app!)
 //   final existingAppId = await storage.getWeChatAppId();
 //   if (existingAppId == null) {
-//     await storage.saveWeChatAppId('wx2e310260bfd720e0');
+//     await storage.saveWeChatAppId('');
 //   }
 
 //   // AMap SDK Key
 //   final existingAMapKey = await storage.getAMapApiKey();
 //   if (existingAMapKey == null) {
-//     await storage.saveAMapApiKey('c47f797b58454736a067df5b58e09478');
+//     await storage.saveAMapApiKey('');
 //   }
 // }
 
