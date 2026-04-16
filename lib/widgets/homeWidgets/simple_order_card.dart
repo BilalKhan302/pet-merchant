@@ -59,7 +59,7 @@ class SimpleOrderCard extends ConsumerWidget {
                           ),
                         ),
                         TextSpan(
-                          text: '¥${order.totalAmount.toStringAsFixed(0)}',
+                          text: '¥${order.totalAmount}',
                           style: TextStyle(
                             fontSize: 14.sp,
                             color: AppColors.merchantThemeColor,

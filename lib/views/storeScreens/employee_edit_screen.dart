@@ -40,7 +40,7 @@ class _EmployeeEditScreenState extends ConsumerState<EmployeeEditScreen> {
     _age = null; // Not in new model
     _phoneNumber = e?.phone ?? '';
     _email = null; // Not in new model
-    _roleKey = e?.position ?? 'store_role_beautician';
+    _roleKey = e?.position ?? ''; // Default to empty if new employee
     _startDate = e?.workSchedule; // Using as placeholder for now
     _status = e?.status ?? 1;
     _skillTags = e?.skills.split(',').where((s) => s.isNotEmpty).toList() ?? [];
@@ -291,24 +291,59 @@ class _EmployeeEditScreenState extends ConsumerState<EmployeeEditScreen> {
 
   Widget _buildDynamicRoleDropdown() {
     final staffState = ref.watch(merchantStaffProvider);
-    final roles = staffState.staffTypeList;
+    final apiRoles = staffState.staffTypeList;
 
-    // Fallback if empty or not found
-    if (roles.isEmpty) {
-      return _buildTextField(
-        initialValue: _roleKey,
-        hintText: ref.tr('employee_role_hint'),
-        onChanged: (val) => _roleKey = val,
-      );
+    // Provide default roles if the API doesn't return any
+    final List<MerchantEmployeeType> roles = apiRoles.isNotEmpty
+        ? apiRoles
+        : [
+            MerchantEmployeeType(
+              id: -1,
+              typeName: 'Beautician',
+              description: 'Default Role',
+              status: 1,
+            ),
+            MerchantEmployeeType(
+              id: -2,
+              typeName: 'Manager',
+              description: 'Default Role',
+              status: 1,
+            ),
+            MerchantEmployeeType(
+              id: -3,
+              typeName: 'Assistant',
+              description: 'Default Role',
+              status: 1,
+            ),
+            MerchantEmployeeType(
+              id: -4,
+              typeName: 'Receptionist',
+              description: 'Default Role',
+              status: 1,
+            ),
+          ];
+
+    // Ensure _roleKey exists in current roles, if not, pick the first one or keep empty if it was empty
+    String? currentRoleValue;
+    if (_roleKey.isNotEmpty && roles.any((r) => r.typeName == _roleKey)) {
+      currentRoleValue = _roleKey;
+    } else if (roles.isNotEmpty && _roleKey.isEmpty) {
+      // For new employee, default to first role if available
+      currentRoleValue = roles.first.typeName;
+      // Also update _roleKey so it's ready for saving
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _roleKey.isEmpty) {
+          setState(() => _roleKey = currentRoleValue!);
+        }
+      });
+    } else if (roles.isNotEmpty) {
+      // If _roleKey is not in list but not empty, maybe it's an old value?
+      // Show it anyway or pick first. Let's pick first if it's not in the list.
+      currentRoleValue = roles.first.typeName;
     }
 
-    // Ensure _roleKey exists in current roles, if not, pick the first one or keep as is
-    final currentRoleValue = roles.any((r) => r.typeName == _roleKey)
-        ? _roleKey
-        : roles.first.typeName;
-
     return _buildDropdown<String>(
-      value: currentRoleValue,
+      value: currentRoleValue ?? roles.first.typeName,
       hintText: ref.tr('employee_role_hint'),
       items: roles
           .map(

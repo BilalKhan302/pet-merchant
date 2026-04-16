@@ -34,6 +34,11 @@ class MerchantOrder {
   final String sourceType;
   final int quantity;
   final String remark;
+  final double actualAmount;
+  final String createdAt;
+  final String updatedAt;
+  final int shopId;
+  final int userId;
 
   MerchantOrder({
     required this.id,
@@ -57,6 +62,11 @@ class MerchantOrder {
     required this.sourceType,
     required this.quantity,
     required this.remark,
+    required this.actualAmount,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.shopId,
+    required this.userId,
   });
 
   factory MerchantOrder.fromJson(Map<String, dynamic> json) {
@@ -84,6 +94,11 @@ class MerchantOrder {
       sourceType: json['source_type'] ?? '',
       quantity: json['quantity'] ?? 1,
       remark: json['remark'] ?? '',
+      actualAmount: (json['actual_amount'] as num?)?.toDouble() ?? 0.0,
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
+      shopId: json['shop_id'] ?? json['business_id'] ?? 0,
+      userId: json['user_id'] ?? 0,
     );
   }
 
@@ -115,6 +130,11 @@ class MerchantOrder {
       sourceType: sourceType,
       quantity: quantity,
       remark: remark,
+      actualAmount: actualAmount,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+      shopId: shopId,
+      userId: userId,
     );
   }
 }

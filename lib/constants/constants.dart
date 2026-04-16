@@ -1,6 +1,6 @@
 class Constants {
   // Base URL
-  static const String apiBaseUrl = 'http://124.220.236.38:8090';
+  static const String apiBaseUrl = 'https://cdsrh.top/merchant';
 
   // 1. Auth Endpoints
   static const String loginEndpoint = "/v1/app/auth/login";

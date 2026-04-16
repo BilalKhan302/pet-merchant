@@ -69,7 +69,7 @@ class OrderCard extends StatelessWidget {
                 ),
               ),
               Text(
-                'pkg: ${order.servicePackageId}', // Placeholder
+                'quantity: ${order.quantity}', // Placeholder
                 style: TextStyle(fontSize: 13.sp, color: Colors.grey[500]),
               ),
             ],
@@ -99,7 +99,7 @@ class OrderCard extends StatelessWidget {
                       ),
                     ),
                     TextSpan(
-                      text: ' ¥${order.totalAmount.toStringAsFixed(2)}',
+                      text: ' ¥${order.totalAmount}',
                       style: TextStyle(
                         fontSize: 18.sp,
                         color: Colors.black,
